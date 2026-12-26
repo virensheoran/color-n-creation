@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Capabilities } from './components/Capabilities';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
+import { FluteGuide } from './components/FluteGuide';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { Industries } from './components/Industries';
 import { MobileActionBar } from './components/MobileActionBar';
 import { MobileMenu } from './components/MobileMenu';
 import { PrintedBoxes } from './components/PrintedBoxes';
@@ -12,8 +14,6 @@ import { initAnalytics } from './lib/analytics';
 import { initSmoothScroll, refreshScrollTriggers } from './lib/motion';
 
 const PLACEHOLDER_SECTIONS = [
-  { id: 'flutes', label: 'Flute guide' },
-  { id: 'industries', label: 'Industries' },
   { id: 'process', label: 'How it works' },
   { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contact' },
@@ -62,6 +62,8 @@ export default function App() {
         <TickerTape />
         <PrintedBoxes />
         <Capabilities />
+        <FluteGuide />
+        <Industries />
         {PLACEHOLDER_SECTIONS.map((section) => (
           <section
             key={section.id}
