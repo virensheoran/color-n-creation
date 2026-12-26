@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { HERO, TRUST_POINTS } from '../data/content';
+import { withBase } from '../lib/asset';
 import { gsap, prefersReducedMotion } from '../lib/motion';
 import { CTAButton } from './CTAButton';
 import { BoxScene } from './BoxScene';
@@ -167,7 +168,7 @@ export function Hero() {
               </svg>
               <img
                 className="hero-seal-logo"
-                src="/logo/logo-mark.png"
+                src={withBase('/logo/logo-mark.png')}
                 alt=""
                 width="52"
                 height="52"

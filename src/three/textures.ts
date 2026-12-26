@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { withBase } from '../lib/asset';
 
 export const INK = '#0B1022';
 export const PAPER = '#F4EDDF';
@@ -664,7 +665,7 @@ export function fluteEdgeTexture(liner: FluteLiner = 'kraft'): THREE.CanvasTextu
 }
 
 /** Loads the logo for print textures. Resolves to null if unavailable. */
-export function loadLogo(url = '/logo/logo-mark.png', timeoutMs = 1500): Promise<HTMLImageElement | null> {
+export function loadLogo(url = withBase('/logo/logo-mark.png'), timeoutMs = 1500): Promise<HTMLImageElement | null> {
   return new Promise((resolve) => {
     if (typeof Image === 'undefined') return resolve(null);
     let done = false;

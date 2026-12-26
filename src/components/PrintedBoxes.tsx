@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import type { MouseEvent } from 'react';
 import { PRINTED } from '../data/content';
+import { withBase } from '../lib/asset';
 import { gsap, prefersReducedMotion, scrollToSection } from '../lib/motion';
 import { CTAButton } from './CTAButton';
 import { FEATURE_ICONS, IconArrowDown } from './icons';
@@ -216,7 +217,7 @@ export function PrintedBoxes() {
             <div className="job-ticket-head">
               <div className="job-ticket-brand">
                 <span className="job-ticket-mark" aria-hidden="true">
-                  <img src="/logo/logo-mark.png" alt="" width={512} height={512} loading="lazy" />
+                  <img src={withBase('/logo/logo-mark.png')} alt="" width={512} height={512} loading="lazy" />
                 </span>
                 <span className="job-ticket-brandtext">
                   <strong>{PRINTED.ticketHeading}</strong>

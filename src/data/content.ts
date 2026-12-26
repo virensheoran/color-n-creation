@@ -1,3 +1,4 @@
+import { withBase } from '../lib/asset';
 import type { WhatsAppContext } from './company';
 
 export type HeadlinePart = {
@@ -52,7 +53,7 @@ export const HERO = {
   sealText: 'PRINTED · LAMINATED · DELHI NCR · SINCE 2019 · ',
   sealLabel: 'Printed, laminated, Delhi NCR, since 2019',
   poster: {
-    src: '/images/hero-poster.webp',
+    src: withBase('/images/hero-poster.webp'),
     alt: 'Open printed corrugated box with fluted edges in a studio setting',
     width: 1400,
     height: 1050,
@@ -101,13 +102,13 @@ export const PRINTED = {
   secondaryCta: { label: 'See flute guide', href: '#flutes' },
   media: {
     main: {
-      src: '/images/printed-boxes.webp',
+      src: withBase('/images/printed-boxes.webp'),
       alt: 'Printed corrugated boxes in royal blue and red on a warm studio set',
       width: 1200,
       height: 1500,
     },
     closeup: {
-      src: '/images/laminated-closeup.webp',
+      src: withBase('/images/laminated-closeup.webp'),
       alt: 'Macro view of a laminated printed box corner and fluted edge',
       width: 1000,
       height: 1000,
@@ -134,7 +135,7 @@ export const CAPABILITIES = {
     cta: 'Ask about plain boxes',
     context: 'plain' as WhatsAppContext,
     image: {
-      src: '/images/plain-cartons.webp',
+      src: withBase('/images/plain-cartons.webp'),
       alt: 'Stack of plain brown corrugated shipping cartons on a deep navy backdrop',
       width: 1400,
       height: 1050,
@@ -149,7 +150,7 @@ export const CAPABILITIES = {
     cta: 'Ask about sheets',
     context: 'sheets' as WhatsAppContext,
     image: {
-      src: '/images/sheets-flutes.webp',
+      src: withBase('/images/sheets-flutes.webp'),
       alt: 'Fanned stack of corrugated sheets showing flute layers at the edges',
       width: 1400,
       height: 1050,

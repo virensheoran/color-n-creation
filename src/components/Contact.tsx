@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from 'react';
 import { COMPANY, getMailtoUrl, getMapsUrl } from '../data/company';
 import { CONTACT } from '../data/content';
 import { trackEvent } from '../lib/analytics';
+import { withBase } from '../lib/asset';
 import { gsap, prefersReducedMotion } from '../lib/motion';
 import { CTAButton } from './CTAButton';
 import { IconArrowUpRight, IconBox, IconMail, IconMapPin, IconPhone } from './icons';
@@ -104,7 +105,7 @@ export function Contact() {
               <div className="contact-card-head">
                 <div className="contact-card-brand">
                   <span className="contact-card-logo">
-                    <img src="/logo/logo-mark.png" alt="" width={40} height={40} loading="lazy" decoding="async" />
+                    <img src={withBase('/logo/logo-mark.png')} alt="" width={40} height={40} loading="lazy" decoding="async" />
                   </span>
                   <div className="contact-card-brandtext">
                     <span className="eyebrow contact-card-kicker">Shipping label</span>

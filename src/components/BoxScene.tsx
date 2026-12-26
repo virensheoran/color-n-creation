@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { withBase } from '../lib/asset';
 import { supportsWebGL } from '../lib/webgl';
 
 export type BoxSceneProps = {
@@ -110,7 +111,7 @@ function initialMode(): Mode {
 
 export function BoxScene({
   className,
-  posterSrc = '/images/hero-poster.webp',
+  posterSrc = withBase('/images/hero-poster.webp'),
   posterAlt = 'Open printed corrugated box with fluted edges',
   posterWidth = 1400,
   posterHeight = 1050,

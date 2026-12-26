@@ -1,4 +1,5 @@
 import type { MouseEvent } from 'react';
+import { withBase } from '../lib/asset';
 import { scrollToSection } from '../lib/motion';
 
 export type LogoProps = {
@@ -29,7 +30,7 @@ export function Logo({ tone = 'light', compact = false, className = '', onNaviga
       onClick={handleClick}
     >
       <span className="logo-tile" aria-hidden="true">
-        <img src="/logo/logo-mark.png" alt="" width={512} height={512} />
+        <img src={withBase('/logo/logo-mark.png')} alt="" width={512} height={512} />
       </span>
       <span className="logo-text" aria-hidden="true">
         <span className="logo-word">Color N Creation</span>

@@ -138,10 +138,12 @@ describe('static crawler files', () => {
     expect(manifest.theme_color).toBe('#0B1022');
     expect(manifest.background_color).toBe('#0B1022');
     expect(manifest.display).toBe('standalone');
-    expect(manifest.start_url).toBe('/');
+    expect(manifest.start_url).toBe('./');
+    expect(manifest.scope).toBe('./');
+    // Relative icon paths keep the manifest working under both the root domain and a subpath.
     expect(manifest.icons).toEqual([
-      expect.objectContaining({ src: '/favicon-192.png', sizes: '192x192', type: 'image/png' }),
-      expect.objectContaining({ src: '/favicon-512.png', sizes: '512x512', type: 'image/png' }),
+      expect.objectContaining({ src: 'favicon-192.png', sizes: '192x192', type: 'image/png' }),
+      expect.objectContaining({ src: 'favicon-512.png', sizes: '512x512', type: 'image/png' }),
     ]);
   });
 });
