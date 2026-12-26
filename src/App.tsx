@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
+import { About } from './components/About';
 import { Capabilities } from './components/Capabilities';
+import { Contact } from './components/Contact';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { FluteGuide } from './components/FluteGuide';
 import { Footer } from './components/Footer';
@@ -9,15 +11,10 @@ import { Industries } from './components/Industries';
 import { MobileActionBar } from './components/MobileActionBar';
 import { MobileMenu } from './components/MobileMenu';
 import { PrintedBoxes } from './components/PrintedBoxes';
+import { Process } from './components/Process';
 import { TickerTape } from './components/TickerTape';
 import { initAnalytics } from './lib/analytics';
 import { initSmoothScroll, refreshScrollTriggers } from './lib/motion';
-
-const PLACEHOLDER_SECTIONS = [
-  { id: 'process', label: 'How it works' },
-  { id: 'about', label: 'About' },
-  { id: 'contact', label: 'Contact' },
-] as const;
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -64,16 +61,9 @@ export default function App() {
         <Capabilities />
         <FluteGuide />
         <Industries />
-        {PLACEHOLDER_SECTIONS.map((section) => (
-          <section
-            key={section.id}
-            id={section.id}
-            className="placeholder-section"
-            aria-label={section.label}
-          >
-            <h2>{section.label}</h2>
-          </section>
-        ))}
+        <Process />
+        <About />
+        <Contact />
       </main>
       <Footer />
       <MobileActionBar hidden={menuOpen} />
