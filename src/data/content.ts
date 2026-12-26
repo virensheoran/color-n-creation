@@ -124,9 +124,11 @@ export const CAPABILITIES = {
     { text: 'your goods moving.', className: 'accent-kraft' },
   ] as HeadlinePart[],
   title: 'Two more ways we keep your goods moving.',
+  lead: 'Two practical options alongside our printed boxes — plain protection for everyday shipping, and sheets cut to the flute and size your line needs.',
   plain: {
     eyebrow: 'Plain corrugated boxes',
     title: 'Quiet, strong, ready to ship.',
+    accent: 'strong,',
     body: 'Unprinted corrugated boxes in the size and flute that suit your product. No frills — just dependable protection for storage, packing and transport.',
     points: ['Sizes made to order', 'A, B & E flute', 'Paper & board options'],
     cta: 'Ask about plain boxes',
@@ -141,6 +143,7 @@ export const CAPABILITIES = {
   sheets: {
     eyebrow: 'Corrugated sheets',
     title: 'A, B and E flute — cut to your spec.',
+    accent: 'cut to your spec.',
     body: 'Corrugated sheets in three flute profiles for packing lines, inserts, dividers and fabrication. Tell us the flute and the size you need.',
     points: ['A flute — thick & cushioned', 'B flute — the all-rounder', 'E flute — thin & print-friendly'],
     cta: 'Ask about sheets',

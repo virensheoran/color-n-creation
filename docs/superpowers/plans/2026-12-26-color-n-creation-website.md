@@ -227,10 +227,10 @@
   - Images in framed media with `Parallax strength={6}`, rounded 6px, subtle warm border, `loading="lazy"`; reveal + stagger; hover on points not needed.
 - Copy additions in `content.ts`: `CAPABILITIES.title = 'Two more ways we keep your goods moving.'`; alts: plain = "Stack of plain brown corrugated shipping cartons on a deep navy backdrop"; sheets = "Fanned stack of corrugated sheets showing flute layers"; printed main alt "Printed corrugated boxes in royal blue and red on a warm studio set"; closeup alt "Macro view of a laminated printed box corner and fluted edge".
 
-- [ ] **Step 1: Write failing tests.** PrintedBoxes: section has `id="products"` and `aria-labelledby="printed-title"`; h2 accessible name joins to `The first thing they open is your brand.`; lead present; 3 feature titles; 4 job ticket rows; WA CTA href equals `getWhatsAppUrl('printed')`, placement `printed`, click event fires; both images present with lazy loading + alt + width/height; `See flute guide` link `href="#flutes"`. Capabilities: `#capabilities` labelled; both `plain` and `sheets` blocks present with titles/bodies/3 points each; CTAs hrefs equal `getWhatsAppUrl('plain')` / `getWhatsAppUrl('sheets')` with right placements; both images have alt + lazy.
-- [ ] **Step 2: Run tests → fail.**
-- [ ] **Step 3: Implement sections and CSS; wire App.**
-- [ ] **Step 4: Run tests → pass; commit** `feat: add printed boxes showcase and supporting capabilities sections`.
+- [x] **Step 1: Write failing tests.** PrintedBoxes: section has `id="products"` and `aria-labelledby="printed-title"`; h2 accessible name joins to `The first thing they open is your brand.`; lead present; 3 feature titles; 4 job ticket rows; WA CTA href equals `getWhatsAppUrl('printed')`, placement `printed`, click event fires; both images present with lazy loading + alt + width/height; `See flute guide` link `href="#flutes"`. Capabilities: `#capabilities` labelled; both `plain` and `sheets` blocks present with titles/bodies/3 points each; CTAs hrefs equal `getWhatsAppUrl('plain')` / `getWhatsAppUrl('sheets')` with right placements; both images have alt + lazy.
+- [x] **Step 2: Run tests → fail.**
+- [x] **Step 3: Implement sections and CSS; wire App.** Reveal tweens use `opacity` (not `autoAlpha`) so headings stay in the accessibility tree before ScrollTrigger fires; ticket `<header>/<footer>` are plain `<div>`s so the ticket adds no stray `banner` landmark.
+- [x] **Step 4: Run tests → pass; commit** `feat: add printed boxes showcase and supporting capabilities sections`.
 
 ---
 
