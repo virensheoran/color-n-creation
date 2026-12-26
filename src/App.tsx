@@ -1,7 +1,78 @@
+import { useEffect, useState } from 'react';
+import { FloatingWhatsApp } from './components/FloatingWhatsApp';
+import { Footer } from './components/Footer';
+import { Header } from './components/Header';
+import { MobileActionBar } from './components/MobileActionBar';
+import { MobileMenu } from './components/MobileMenu';
+import { initAnalytics } from './lib/analytics';
+import { initSmoothScroll, refreshScrollTriggers } from './lib/motion';
+
+const PLACEHOLDER_SECTIONS = [
+  { id: 'products', label: 'Printed & laminated boxes' },
+  { id: 'capabilities', label: 'Plain boxes & corrugated sheets' },
+  { id: 'flutes', label: 'Flute guide' },
+  { id: 'industries', label: 'Industries' },
+  { id: 'process', label: 'How it works' },
+  { id: 'about', label: 'About' },
+  { id: 'contact', label: 'Contact' },
+] as const;
+
 export default function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const cleanupScroll = initSmoothScroll();
+    initAnalytics();
+    refreshScrollTriggers();
+
+    const onLoad = () => refreshScrollTriggers();
+    window.addEventListener('load', onLoad);
+    if (document.fonts?.ready) {
+      document.fonts.ready
+        .then(() => refreshScrollTriggers())
+        .catch(() => {
+          /* font loading API unavailable */
+        });
+    }
+
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const onBreakpoint = (event: MediaQueryListEvent) => {
+      if (event.matches) setMenuOpen(false);
+    };
+    desktop.addEventListener?.('change', onBreakpoint);
+
+    return () => {
+      window.removeEventListener('load', onLoad);
+      desktop.removeEventListener?.('change', onBreakpoint);
+      cleanupScroll();
+    };
+  }, []);
+
   return (
-    <main id="main">
-      <h1>Color N Creation Packaging</h1>
-    </main>
+    <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <Header menuOpen={menuOpen} onToggleMenu={() => setMenuOpen((open) => !open)} />
+      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
+      <main id="main" tabIndex={-1}>
+        <section id="top" className="hero-placeholder" aria-label="Hero">
+          <p className="kicker">Hero</p>
+        </section>
+        {PLACEHOLDER_SECTIONS.map((section) => (
+          <section
+            key={section.id}
+            id={section.id}
+            className="placeholder-section"
+            aria-label={section.label}
+          >
+            <h2>{section.label}</h2>
+          </section>
+        ))}
+      </main>
+      <Footer />
+      <MobileActionBar hidden={menuOpen} />
+      <FloatingWhatsApp hidden={menuOpen} />
+    </>
   );
 }
