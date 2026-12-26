@@ -116,8 +116,8 @@
 - `icons.tsx`: typed `IconProps = SVGProps<SVGSVGElement>` components (currentColor, `aria-hidden="true"` default, `focusable="false"`): `IconWhatsApp` (Simple Icons), `IconPhone`, `IconArrowUpRight`, `IconArrowDown`, `IconCar`, `IconDevices`, `IconCup`, `IconCart`, `IconBox`, `IconLayers`, `IconShield`, `IconMapPin`, `IconMail`, `IconCheck`, `IconMenu`, `IconClose`, `IconPrinter`, `IconLeaf`? Keep only icons actually used. Fetch path data from `https://api.iconify.design/solar/<name>.svg?color=currentColor` (and `simple-icons/whatsapp.svg`) into the file; record source in `docs/assets.md`.
 
 - [x] **Step 1: Write failing tests.** `analytics.test.ts`: invalid ID (`''`, `'UA-1'`) injects no script/gtag; valid `G-TEST1234` injects one script with `id=G-TEST1234`, `gtag('config','G-TEST1234')` in dataLayer, calling twice still yields one script; `trackEvent` with stub `window.gtag = vi.fn()` calls `('event','whatsapp_click',{placement:'hero',context:'printed'})`; with gtag throwing it does not throw; without gtag it does nothing. `CTAButton.test.tsx`: WhatsApp renders anchor `href` = `getWhatsAppUrl('printed')`, `target="_blank"`, `rel="noopener noreferrer"`, click fires `whatsapp_click` once with placement/context; call renders `tel:+919650158371`, has no `target`, click fires `call_click`; label text present; default context `general`. `icons.test.tsx`: each exported icon renders an `<svg>` with `aria-hidden="true"` and non-empty path.
-- [ ] **Step 2: Run tests → fail.**
-- [ ] **Step 3: Implement analytics, icons, CTAButton.**
+- [x] **Step 2: Run tests → fail.**
+- [x] **Step 3: Implement analytics, icons, CTAButton.**
 - [x] **Step 4: Run `npm test -- analytics CTAButton icons` → pass; `npm run build`; commit** `feat: add analytics, tracked CTA buttons and Solar icon set`.
 
 ---
@@ -133,10 +133,10 @@
 - `Reveal`: `{ as?: ElementType; children: ReactNode; className?: string; delay?: number; y?: number; once?: boolean }`; animates element from `{ autoAlpha: 0, y }` to `{ autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out', delay }` on scroll (`start: 'top 88%'`, once true) inside matchMedia; CSS default visible; reduced motion does nothing.
 - `Parallax`: `{ children: ReactNode; className?: string; strength?: number }`; wrapper ref + `gsap.fromTo(inner, { yPercent: -strength }, { yPercent: strength, ease: 'none', scrollTrigger: { trigger: wrapper, start: 'top bottom', end: 'bottom top', scrub: true } })` only under no-preference; child media should be scaled ≥ 1.12 inside `overflow-hidden`.
 
-- [ ] **Step 1: Write failing tests.** `motion.test.ts` (mock `window.matchMedia`): `prefersReducedMotion()` true/false; `initSmoothScroll` returns no-op under reduced motion (no `lenis` class/state changes). `SplitWords.test.tsx`: renders outer element with accessible name equal to joined parts (e.g. "Built to protect. Printed to be remembered.") even when an accent part has a different class; all words present in DOM with `aria-hidden="true"` wrappers; `as="h2"` renders h2; visible without matchMedia animation (jsdom). `Reveal.test.tsx`: renders children and class; default visible (no inline opacity=0). Mock `matchMedia` to `matches: true` for reduced motion; ensure no errors.
-- [ ] **Step 2: Run tests → fail.**
-- [ ] **Step 3: Implement motion utilities/components.**
-- [ ] **Step 4: Run `npm test -- motion SplitWords Reveal` → pass; commit** `feat: add Lenis/GSAP motion foundation and accessible split text`.
+- [x] **Step 1: Write failing tests.** `motion.test.ts` (mock `window.matchMedia`): `prefersReducedMotion()` true/false; `initSmoothScroll` returns no-op under reduced motion (no `lenis` class/state changes). `SplitWords.test.tsx`: renders outer element with accessible name equal to joined parts (e.g. "Built to protect. Printed to be remembered.") even when an accent part has a different class; all words present in DOM with `aria-hidden="true"` wrappers; `as="h2"` renders h2; visible without matchMedia animation (jsdom). `Reveal.test.tsx`: renders children and class; default visible (no inline opacity=0). Mock `matchMedia` to `matches: true` for reduced motion; ensure no errors.
+- [x] **Step 2: Run tests → fail.**
+- [x] **Step 3: Implement motion utilities/components.**
+- [x] **Step 4: Run `npm test -- motion SplitWords Reveal` → pass; commit** `feat: add Lenis/GSAP motion foundation and accessible split text`.
 
 ---
 
