@@ -8,13 +8,21 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const solar = JSON.parse(fs.readFileSync(path.join(root, 'raw-assets/icons/solar.json'), 'utf8'));
+const solar = {
+  ...JSON.parse(fs.readFileSync(path.join(root, 'raw-assets/icons/solar.json'), 'utf8')),
+  icons: {
+    ...JSON.parse(fs.readFileSync(path.join(root, 'raw-assets/icons/solar.json'), 'utf8')).icons,
+    ...JSON.parse(fs.readFileSync(path.join(root, 'raw-assets/icons/solar-extra.json'), 'utf8')).icons,
+  },
+};
 const simple = JSON.parse(fs.readFileSync(path.join(root, 'raw-assets/icons/simple.json'), 'utf8'));
 
 const pick = {
   whatsapp: ['simple', 'whatsapp'],
   phone: ['solar', 'phone-bold-duotone'],
   arrowUpRight: ['solar', 'arrow-right-up-bold'],
+  arrowRight: ['solar', 'arrow-right-bold'],
+  arrowUp: ['solar', 'arrow-up-bold'],
   arrowDown: ['solar', 'arrow-down-bold'],
   car: ['solar', 'car-bold-duotone'],
   monitor: ['solar', 'monitor-bold-duotone'],
@@ -28,6 +36,10 @@ const pick = {
   hamburger: ['solar', 'hamburger-menu-bold'],
   closeCircle: ['solar', 'close-circle-bold'],
   printer: ['solar', 'printer-bold-duotone'],
+  box: ['solar', 'box-bold-duotone'],
+  chat: ['solar', 'chat-round-bold-duotone'],
+  document: ['solar', 'document-text-bold-duotone'],
+  delivery: ['solar', 'delivery-bold-duotone'],
 };
 
 let out = `// Generated from Iconify (Solar Duotone Bold + Simple Icons WhatsApp) by scripts/build-icons.mjs. Do not edit by hand.
