@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
+import { Hero } from './components/Hero';
 import { MobileActionBar } from './components/MobileActionBar';
 import { MobileMenu } from './components/MobileMenu';
+import { TickerTape } from './components/TickerTape';
 import { initAnalytics } from './lib/analytics';
 import { initSmoothScroll, refreshScrollTriggers } from './lib/motion';
 
@@ -56,9 +58,8 @@ export default function App() {
       <Header menuOpen={menuOpen} onToggleMenu={() => setMenuOpen((open) => !open)} />
       <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
       <main id="main" tabIndex={-1}>
-        <section id="top" className="hero-placeholder" aria-label="Hero">
-          <p className="kicker">Hero</p>
-        </section>
+        <Hero />
+        <TickerTape />
         {PLACEHOLDER_SECTIONS.map((section) => (
           <section
             key={section.id}

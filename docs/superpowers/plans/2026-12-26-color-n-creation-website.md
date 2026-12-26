@@ -175,10 +175,10 @@
   - `HERO.lead` copy: `Custom printed and laminated corrugated boxes, made in Bahadurgarh and delivered across Delhi NCR. Plain cartons and A, B, E flute sheets, all from one GST-registered manufacturer.` (add to content.ts)
 - `TickerTape`: full-bleed brand-blue ribbon (`#2B358F`) under hero, slightly darker top/bottom hairline, two copies of TICKER_ITEMS in a flex track (second `aria-hidden="true"`), items separated by small red diamond/dot; CSS `@keyframes ticker` translateX(-50%) 32s linear infinite; pauses via `data-paused="true"` when offscreen (IntersectionObserver guarded for jsdom) or `document.hidden`; under `prefers-reduced-motion: reduce` animation none and track wraps/scrolls horizontally with first items visible. Accessible list semantics: wrapper `aria-label="What we make"`, first copy as `<ul>`.
 
-- [ ] **Step 1: Write failing tests.** Hero: `h1` accessible name `Built to protect. Printed to be remembered.`; lead copy present; primary WA CTA `href` equals `getWhatsAppUrl('printed')`, `target="_blank"`, fires event placement `hero`; Call CTA `tel:+919650158371`; 5 trust points; poster img has alt, width/height, `fetchpriority="high"`; `#hero-title` exists. Ticker: all 8 items present, duplicate copy `aria-hidden="true"`, container `aria-label="What we make"`.
-- [ ] **Step 2: Run tests → fail.**
-- [ ] **Step 3: Implement Hero + TickerTape + CSS keyframes (reduced-motion rules); wire App.**
-- [ ] **Step 4: Run tests → pass; commit** `feat: add cinematic hero content and capability ticker`.
+- [x] **Step 1: Write failing tests.** Hero: `h1` accessible name `Built to protect. Printed to be remembered.`; lead copy present; primary WA CTA `href` equals `getWhatsAppUrl('printed')`, `target="_blank"`, fires event placement `hero`; Call CTA `tel:+919650158371`; 5 trust points; poster img has alt, width/height, `fetchpriority="high"`; `#hero-title` exists. Ticker: all 8 items present, duplicate copy `aria-hidden="true"`, container `aria-label="What we make"`.
+- [x] **Step 2: Run tests → fail.**
+- [x] **Step 3: Implement Hero + TickerTape + CSS keyframes (reduced-motion rules); wire App.**
+- [x] **Step 4: Run tests → pass; commit** `feat: add cinematic hero content and capability ticker`.
 
 ---
 
