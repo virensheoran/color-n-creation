@@ -1,0 +1,12 @@
+node_modules
+dist
+dist-ssr
+.env
+.env.local
+.env.*.local
+raw-assets/
+.superpowers/
+.taste-skill/
+playwright-report/
+test-results/
+*.local
