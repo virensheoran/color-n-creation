@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from 'react';
 import { HERO, TRUST_POINTS } from '../data/content';
 import { gsap, prefersReducedMotion } from '../lib/motion';
 import { CTAButton } from './CTAButton';
+import { BoxScene } from './BoxScene';
 import { IconArrowDown, IconCheck } from './icons';
 import { SplitWords } from './SplitWords';
 
@@ -127,13 +128,11 @@ export function Hero() {
             <span className="hero-regmark hero-regmark--br" aria-hidden="true" />
 
             <div className="hero-media-stage" data-hero-media>
-              <img
-                src={HERO.poster.src}
-                alt={HERO.poster.alt}
-                width={HERO.poster.width}
-                height={HERO.poster.height}
-                fetchPriority="high"
-                decoding="async"
+              <BoxScene
+                posterSrc={HERO.poster.src}
+                posterAlt={HERO.poster.alt}
+                posterWidth={HERO.poster.width}
+                posterHeight={HERO.poster.height}
               />
               <span className="hero-media-caption" aria-hidden="true">
                 Fig. 01 — Printed corrugated box

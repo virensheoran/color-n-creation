@@ -11,6 +11,11 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  build: {
+    // Three.js lives in its own lazily-loaded `boxScene` chunk (~570 kB raw, ~142 kB gzip)
+    // and never ships in the entry bundle; the warning limit reflects that intentional split.
+    chunkSizeWarningLimit: 650,
+  },
   test: {
     environment: 'jsdom',
     setupFiles: './src/test/setup.ts',

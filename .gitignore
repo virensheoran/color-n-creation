@@ -5,6 +5,8 @@ dist-ssr
 .env.local
 .env.*.local
 raw-assets/
+.dev-server.log
+*.log
 .stills-bundle/
 stills.log
 stills.err.log

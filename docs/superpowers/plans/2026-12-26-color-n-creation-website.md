@@ -206,10 +206,10 @@
   - StrictMode: effect cleanup must fully tear down before second init; no leaked loops/listeners.
   - E2E hooks: wrapper `data-box-scene-root`, canvas `data-box-scene="webgl"`, fallback container `data-box-scene="fallback"`.
 
-- [ ] **Step 1: Write failing tests.** `BoxScene.test.tsx`: when `window.matchMedia` matches reduced motion → fallback image rendered with hero alt and no `<canvas>`; when `HTMLCanvasElement.prototype.getContext` returns null → fallback (via `supportsWebGL()` false); `supportsWebGL` unit tests false/true with mocked getContext. (Real WebGL verified in Task 12 E2E.)
-- [ ] **Step 2: Run tests → fail.**
-- [ ] **Step 3: Implement `webgl.ts`, `textures.ts`, `boxScene.ts`, `BoxScene.tsx`; swap into Hero; tune lighting/camera in browser screenshots.**
-- [ ] **Step 4: Run tests → pass; `npm run build`; commit** `feat: add procedural Three.js corrugated box hero with poster fallback`.
+- [x] **Step 1: Write failing tests.** `BoxScene.test.tsx`: when `window.matchMedia` matches reduced motion → fallback image rendered with hero alt and no `<canvas>`; when `HTMLCanvasElement.prototype.getContext` returns null → fallback (via `supportsWebGL()` false); `supportsWebGL` unit tests false/true with mocked getContext. (Real WebGL verified in Task 12 E2E.)
+- [x] **Step 2: Run tests → fail.**
+- [x] **Step 3: Implement `webgl.ts`, `textures.ts`, `boxScene.ts`, `BoxScene.tsx`; swap into Hero; tune lighting/camera in browser screenshots.** Three.js sits in a lazy `boxScene` chunk (dynamic import after two rAFs, so the poster paints first and StrictMode never opens two contexts); `PCFShadowMap` (r160+ removed `PCFSoftShadowMap`).
+- [x] **Step 4: Run tests → pass; `npm run build`; commit** `feat: add live procedural Three.js corrugated box hero with poster fallback`.
 
 ---
 
