@@ -5,6 +5,9 @@ dist-ssr
 .env.local
 .env.*.local
 raw-assets/
+.stills-bundle/
+stills.log
+stills.err.log
 .superpowers/
 .taste-skill/
 playwright-report/
