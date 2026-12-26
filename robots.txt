@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://virensheoran.github.io/color-n-creation/sitemap.xml
