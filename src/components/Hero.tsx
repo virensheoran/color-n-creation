@@ -24,6 +24,41 @@ export function Hero() {
   const rootRef = useRef<HTMLElement | null>(null);
 
   useLayoutEffect(() => {
+    const frame = rootRef.current?.querySelector<HTMLElement>('.hero-media-frame');
+    if (!frame) return;
+
+    const media = gsap.matchMedia();
+    media.add('(pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
+      gsap.set(frame, { transformPerspective: 1100 });
+      const rotateX = gsap.quickTo(frame, 'rotationX', { duration: 0.65, ease: 'power3.out' });
+      const rotateY = gsap.quickTo(frame, 'rotationY', { duration: 0.65, ease: 'power3.out' });
+      const move = (event: PointerEvent) => {
+        const bounds = frame.getBoundingClientRect();
+        const x = Math.max(-1, Math.min(1, ((event.clientX - bounds.left) / bounds.width) * 2 - 1));
+        const y = Math.max(-1, Math.min(1, ((event.clientY - bounds.top) / bounds.height) * 2 - 1));
+        rotateX(-y * 3);
+        rotateY(x * 4);
+      };
+      const reset = () => {
+        rotateX(0);
+        rotateY(0);
+      };
+      frame.addEventListener('pointermove', move);
+      frame.addEventListener('pointerleave', reset);
+      frame.addEventListener('pointercancel', reset);
+      return () => {
+        frame.removeEventListener('pointermove', move);
+        frame.removeEventListener('pointerleave', reset);
+        frame.removeEventListener('pointercancel', reset);
+        rotateX.tween.kill();
+        rotateY.tween.kill();
+        gsap.set(frame, { clearProps: 'transform' });
+      };
+    });
+    return () => media.revert();
+  }, []);
+
+  useLayoutEffect(() => {
     const root = rootRef.current;
     if (!root || prefersReducedMotion()) return;
 
