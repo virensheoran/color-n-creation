@@ -29,7 +29,7 @@ const SIZES: Record<CtaSize, string> = {
 
 const VARIANTS: Record<CtaVariant, string> = {
   primary:
-    'bg-red text-white shadow-[0_18px_40px_-18px_rgba(238,32,40,0.85)] hover:bg-[#ff2a33] hover:shadow-[0_24px_48px_-18px_rgba(238,32,40,0.95)]',
+    'bg-red-cta text-white shadow-[0_18px_40px_-18px_rgba(238,32,40,0.85)] hover:bg-[#e51e25] hover:shadow-[0_24px_48px_-18px_rgba(238,32,40,0.95)]',
   outline:
     'border border-paper/30 bg-paper/[0.04] text-paper backdrop-blur-sm hover:border-paper hover:bg-paper hover:text-ink',
   paper:

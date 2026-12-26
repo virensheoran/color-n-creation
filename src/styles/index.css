@@ -10,6 +10,8 @@
   --color-blue: #2b358f;
   --color-blue-deep: #1e2670;
   --color-red: #ee2028;
+  /* Slightly deeper red for white button/chip labels: 4.8:1 at rest, 4.6:1 on hover. */
+  --color-red-cta: #e01c24;
   --color-red-text: #ff5a4f;
   --color-muted: #5b5a63;
 
@@ -587,7 +589,7 @@ video {
 
 .menu-fine--muted {
   font-size: 0.72rem;
-  color: rgba(244, 237, 223, 0.5);
+  color: rgba(244, 237, 223, 0.62);
 }
 
 @keyframes menu-in {
@@ -809,7 +811,7 @@ video {
 }
 
 .footer-link--muted {
-  color: rgba(244, 237, 223, 0.55);
+  color: rgba(244, 237, 223, 0.7);
 }
 
 .footer-alt {
@@ -907,7 +909,7 @@ video {
   font-size: 0.56rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(244, 237, 223, 0.42);
+  color: rgba(244, 237, 223, 0.62);
 }
 
 .back-to-top {
@@ -1454,7 +1456,7 @@ video {
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(244, 237, 223, 0.42);
+  color: rgba(244, 237, 223, 0.62);
 }
 
 .hero-foot-meta--right {
@@ -1997,7 +1999,7 @@ video {
   align-items: center;
   padding: 4px 8px;
   border-radius: 999px;
-  background: var(--color-red);
+  background: var(--color-red-cta);
   color: #fff;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -2163,7 +2165,7 @@ video {
 }
 
 .job-ticket-brandtext > span {
-  color: rgba(11, 16, 34, 0.56);
+  color: rgba(11, 16, 34, 0.68);
   font-family: var(--font-mono);
   font-size: 0.54rem;
   font-weight: 600;
@@ -2203,7 +2205,7 @@ video {
 
 .job-ticket-row dt {
   flex: none;
-  color: rgba(11, 16, 34, 0.55);
+  color: rgba(11, 16, 34, 0.68);
   font-family: var(--font-mono);
   font-size: 0.53rem;
   font-weight: 600;
@@ -2349,7 +2351,7 @@ video {
   }
 
   .printed-note-spec {
-    color: rgba(11, 16, 34, 0.42);
+    color: rgba(11, 16, 34, 0.64);
   }
 }
 
@@ -2359,7 +2361,7 @@ video {
     top: 3%;
     right: -26px;
     display: block;
-    color: rgba(11, 16, 34, 0.4);
+    color: rgba(11, 16, 34, 0.64);
     font-family: var(--font-mono);
     font-size: 0.55rem;
     font-weight: 600;
@@ -2813,7 +2815,7 @@ video {
   align-items: center;
   gap: 12px;
   margin: clamp(28px, 3.6vw, 46px) 0 0;
-  color: rgba(11, 16, 34, 0.54);
+  color: rgba(11, 16, 34, 0.68);
   font-family: var(--font-mono);
   font-size: 0.57rem;
   font-weight: 600;
@@ -2856,7 +2858,7 @@ video {
   margin-bottom: 12px;
   padding: 2px 4px 12px;
   border-bottom: 1px dashed rgba(11, 16, 34, 0.18);
-  color: rgba(11, 16, 34, 0.5);
+  color: rgba(11, 16, 34, 0.66);
   font-family: var(--font-mono);
   font-size: 0.55rem;
   font-weight: 600;
@@ -2975,7 +2977,7 @@ video {
 }
 
 .flute-tab-meta {
-  color: rgba(11, 16, 34, 0.55);
+  color: rgba(11, 16, 34, 0.68);
   font-family: var(--font-mono);
   font-size: 0.51rem;
   font-weight: 500;
@@ -3028,7 +3030,7 @@ video {
   padding: 0 14px;
   border-bottom: 1px solid rgba(11, 16, 34, 0.1);
   background: rgba(251, 246, 234, 0.72);
-  color: rgba(11, 16, 34, 0.56);
+  color: rgba(11, 16, 34, 0.68);
   font-family: var(--font-mono);
   font-size: 0.53rem;
   font-weight: 600;
@@ -3189,7 +3191,7 @@ video {
 }
 
 .flute-thickness-label {
-  color: rgba(11, 16, 34, 0.54);
+  color: rgba(11, 16, 34, 0.68);
   font-family: var(--font-mono);
   font-size: 0.55rem;
   font-weight: 600;
@@ -3359,7 +3361,7 @@ video {
 
 .industry-index {
   display: none;
-  color: rgba(244, 237, 223, 0.54);
+  color: rgba(244, 237, 223, 0.78);
   font-family: var(--font-mono);
   font-size: 0.62rem;
   font-weight: 600;
@@ -3458,7 +3460,7 @@ video {
   }
 
   .industry-row:hover .industry-index {
-    color: rgba(11, 16, 34, 0.46);
+    color: rgba(11, 16, 34, 0.68);
   }
 
   .industry-row:hover .industry-icon {
@@ -3707,7 +3709,7 @@ video {
 }
 
 .process-step-label {
-  color: rgba(11, 16, 34, 0.52);
+  color: rgba(11, 16, 34, 0.66);
   font-family: var(--font-mono);
   font-size: 0.59rem;
   font-weight: 600;
@@ -4457,7 +4459,7 @@ video {
 }
 
 .contact-card-kicker {
-  color: rgba(11, 16, 34, 0.5);
+  color: rgba(11, 16, 34, 0.66);
   font-size: 0.56rem;
   letter-spacing: 0.2em;
 }
@@ -4537,7 +4539,7 @@ video {
 .contact-row-label {
   display: block;
   margin-bottom: 4px;
-  color: rgba(11, 16, 34, 0.5);
+  color: rgba(11, 16, 34, 0.66);
   font-family: var(--font-mono);
   font-size: 0.56rem;
   font-weight: 600;
@@ -4707,7 +4709,7 @@ video {
   align-items: center;
   justify-content: space-between;
   gap: 4px 12px;
-  color: rgba(11, 16, 34, 0.56);
+  color: rgba(11, 16, 34, 0.68);
   font-family: var(--font-mono);
   font-size: 0.53rem;
   font-weight: 600;
@@ -4738,7 +4740,11 @@ video {
   }
 
   .mobile-menu,
-  .mobile-nav-link {
+  .mobile-nav-link,
+  .ticker-rail,
+  .hero-seal-svg,
+  .hero-cue-arrow,
+  .hero-cue-track::after {
     animation: none !important;
   }
 }

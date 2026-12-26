@@ -8,8 +8,15 @@ The page sells one thing clearly — **printed & laminated corrugated boxes** �
 with plain corrugated boxes and A, B and E flute corrugated sheets. Every call to action goes to
 a phone call or WhatsApp; there are no forms.
 
-> **Live URLs assumed by the code:** `https://colorncreation.com/` (canonical, Open Graph,
-> JSON-LD, sitemap). If the site ships on another domain, update the constant URLs listed under
+> **Live preview (GitHub Pages):** <https://virensheoran.github.io/color-n-creation/>
+> Production build from the `gh-pages` branch of
+> [`virensheoran/color-n-creation`](https://github.com/virensheoran/color-n-creation); publish an
+> update with `npm run deploy:pages`. `colorncreation.com` still serves the existing GoDaddy site
+> until the domain is pointed at this build (see [Deployment](#deployment)).
+
+> **Live URLs assumed by the code for the custom domain:** `https://colorncreation.com/` (canonical,
+> Open Graph, JSON-LD, sitemap, robots). The GitHub Pages build rewrites those origins to its own
+> URL at build time. If the site ships on another domain, update the constant URLs listed under
 > [Deployment](#deployment).
 
 ---
@@ -165,6 +172,36 @@ node scripts/build-icons.mjs        # src/components/iconData.ts from raw-assets
 
 The output is a static site in `dist/` — host it anywhere that serves static files over HTTPS.
 
+### GitHub Pages (live now)
+
+The site is published at **<https://virensheoran.github.io/color-n-creation/>** from the
+`gh-pages` branch of [`virensheoran/color-n-creation`](https://github.com/virensheoran/color-n-creation).
+Because a Pages project site lives under a subpath, that build differs from the default one in
+three ways, all automated:
+
+| Step | What happens |
+| --- | --- |
+| `vite build --base=/color-n-creation/` | Vite prefixes scripts, styles and fonts with the subpath; `src/lib/asset.ts` (`withBase()`) does the same for runtime logos, stills and the hero poster. |
+| `scripts/prepare-pages.mjs` | Rewrites the canonical / Open Graph / Twitter / JSON-LD / `robots.txt` / `sitemap.xml` origin from `https://colorncreation.com/` to the Pages URL so the Pages copy is self-canonical, and adds `.nojekyll`. |
+| `scripts/deploy-pages.mjs` | Force-pushes the contents of `dist/` to `gh-pages` from a throwaway temp repo (the source repo's branches are untouched). |
+
+```bash
+npm run build:pages    # subpath build + Pages origin rewrite → dist/
+npm run deploy:pages   # build:pages, then publish dist/ to gh-pages
+```
+
+The public manifest uses relative paths (`./`, `favicon-192.png`) so it works under both the
+subpath and the root domain. `npm run build` (root base) is still the build for the custom domain.
+
+### Moving the new site onto `colorncreation.com`
+
+`colorncreation.com` currently resolves to an existing GoDaddy site-builder page. To serve this
+build there instead, either upload the contents of `npm run build` (`dist/`) to the GoDaddy static
+hosting / `public_html/` in place of the builder site, or point DNS (apex `A`/`ALIAS`, `www`
+`CNAME`) at a static host and connect the domain there. Once that build is live, revert the
+canonical/OG/JSON-LD origin to `https://colorncreation.com/` (the default `npm run build` already
+does this — do not deploy the `--base=/color-n-creation/` variant at the root domain).
+
 ### Netlify / Cloudflare Pages / Vercel
 
 | Setting | Value |
@@ -208,17 +245,50 @@ If the domain ever changes, update the origin in: `index.html` (canonical, OG, T
 ## Testing and QA
 
 ```bash
-npm test           # 25+ Vitest files: data, components, App, a11y, SEO/static files
-npm run build      # type-check + production bundle
-npm run e2e        # Playwright on Edge against `npm run preview`
+npm test           # Vitest: unit, component, accessibility, SEO/static-file and asset-path tests
+npm run build      # type-check + production bundle (root base, for the custom domain)
+npm run build:pages  # subpath build for GitHub Pages (+ origin rewrite, .nojekyll)
+npm run e2e        # Playwright (Edge) against `npm run preview` — behaviour + screenshots
 ```
 
-- Unit/integration tests cover navigation anchors, CTA targets and analytics events, responsive
-  menu behaviour, accessible names, copy/claim guards and the SEO/structured-data files.
-- `e2e/` verifies links, analytics event payloads, no horizontal overflow, WebGL hero or poster
-  fallback, and captures desktop/mobile screenshots into `docs/screenshots/`.
-- Screenshots are taken with headless Edge (`channel: 'msedge'`, `--ignore-gpu-blocklist` so the live
-  WebGL hero renders on this machine).
+### What is covered
+
+- **Unit / component / static (`src/**/*.test.{ts,tsx}`):** navigation anchors, CTA targets and
+  analytics payloads, responsive menu and focus trapping, sticky mobile bar, accessible names,
+  copy/claim guards, flute guide keyboard behaviour, `withBase()` path helper, and the SEO files
+  (`index.html` head, JSON-LD, `robots.txt`, `sitemap.xml`, `site.webmanifest`).
+- **Behaviour E2E (`e2e/site.spec.ts`, 8 tests, production preview on port 4173):**
+  - Desktop 1440×900: `h1` accessible name, WebGL hero or poster fallback, every CTA anchor audited
+    (`tel:+919650158371`, `wa.me/919650158371` with `_blank` + `noopener`, the two allowed mailto
+    addresses, alternate phone flagged `data-variant="alternate"` — only 2 expected), zero console
+    or page errors, no horizontal overflow, GA4 event payloads (`whatsapp_click` from header,
+    `call_click` from hero) captured through a stubbed `gtag`.
+  - Anchor navigation via header and footer links lands below the fixed header after Lenis settles.
+  - Flute guide: B default → E click → ArrowLeft to B with focus → rapid A/E/B ends on B.
+  - Mobile 390×844 (touch): menu dialog focus trap over 14 Tab/Shift+Tab cycles, Escape closes and
+    restores focus, Contact tap closes the menu and scrolls, sticky bar appears at `#products`,
+    tracks `mobile_bar` Call/WhatsApp clicks, and clears the footer at page bottom.
+  - Small phone 320×700: no overflow, hero CTAs inside the viewport, sticky bar fits 320 px.
+  - Reduced motion: poster fallback (no canvas), every `h2` / lead visible at full opacity, ticker
+    animation off, flute diagram still drawn.
+- **Visual E2E (`e2e/visual.spec.ts`, 4 captures):** normal-motion desktop and mobile section shots
+  (scroll-settled; mobile menu opened/closed via Escape then blurred), plus reduced-motion full-page
+  captures. Output lands in `docs/screenshots/`.
+
+### Screenshots (`docs/screenshots/`)
+
+- **Desktop 1440×900 (14):** `desktop-hero.png`, `desktop-full.png`, and sections `printed`,
+  `capabilities`, `flutes`, `industries`, `process`, `process-lower`, `about`, `about-lower`,
+  `contact`, `contact-lower`.
+- **Mobile 390×844 @2× (10):** `mobile-hero.png`, `mobile-menu.png`, `mobile-products.png`,
+  `mobile-flutes.png`, `mobile-flutes-lower.png`, `mobile-process.png`, `mobile-about.png`,
+  `mobile-contact.png`, `mobile-contact-lower.png`, plus `mobile-full.png` at 1×.
+- **Capture notes:** headless Edge runs with `channel: 'msedge'` and `--ignore-gpu-blocklist` so the
+  live WebGL hero renders. `loading="lazy"` stills are primed by pre-scrolling before full-page
+  capture. Chromium caps screenshots at 16,384 px, so the ~12,800 px tall mobile page is captured at
+  `deviceScaleFactor: 1`. The two full-page PNGs are palette-compressed through `sharp` to stay
+  repo-friendly; the section shots remain lossless. Screenshots are documentation, not shipped in
+  `dist/`.
 
 ---
 
@@ -240,4 +310,11 @@ npm run e2e        # Playwright on Edge against `npm run preview`
   available on the current plan; layout references came from the approved art direction instead.
 - **Image generation tooling** (`generate_image`) was unavailable (empty provider balance), so
   imagery was produced procedurally with Three.js instead.
-- **Not yet deployed** — no host credentials or DNS access were provided; `dist/` is ready to ship.
+- **Live on GitHub Pages, not yet on the custom domain:** <https://virensheoran.github.io/color-n-creation/>
+  is the current permanent URL. `colorncreation.com` still serves the previous GoDaddy site until
+  the client switches hosting/DNS; see [Deployment](#deployment) for the migration steps.
+- **SPA requires JavaScript:** the page is a React single page; `<noscript>` shows the company name,
+  phone numbers and a short message, but the full experience (and the no-JS layout) is skipped — a
+  documented limitation, verified only as the `<noscript>` fallback in unit tests.
+- **Screenshots are the visual record:** the E2E screenshots in `docs/screenshots/` are regenerated
+  only when `npm run e2e` runs against a local Edge channel; they are not part of the deployed site.
